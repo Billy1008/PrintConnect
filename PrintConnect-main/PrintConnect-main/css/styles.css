@@ -1,0 +1,1299 @@
+/* ============================================
+   Variables CSS
+   ============================================ */
+:root {
+    --primary-dark: #0D4A4A;
+    --primary-blue: #1B7FA8;
+    --bg-cream: #F5F2E8;
+    --text-dark: #1a1a1a;
+}
+
+/* ============================================
+   Estilos Generales
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+}
+
+/* ============================================
+   Navbar
+   ============================================ */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+    padding: 1rem 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white !important;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.navbar-brand img {
+    height: 45px;
+    width: 45px;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.btn-login, .btn-register {
+    border-radius: 25px;
+    padding: 8px 25px;
+    margin: 0 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-login:hover {
+    background-color: white;
+    color: var(--primary-dark);
+}
+
+.btn-register {
+    background-color: white;
+    color: var(--primary-dark);
+    border: 2px solid white;
+}
+
+.btn-register:hover {
+    background-color: transparent;
+    color: white;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+    color: white;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 0L50 50M50 0L100 50M0 50L50 100M50 50L100 100" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0.95;
+}
+
+.hero-image {
+    max-width: 400px;
+    width: 100%;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+}
+
+.btn-download {
+    background-color: white;
+    color: var(--primary-dark);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* ============================================
+   Features Section
+   ============================================ */
+.features-section {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 60px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 20px;
+    font-size: 2rem;
+    color: white;
+}
+
+.feature-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.feature-description {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ============================================
+   About Section
+   ============================================ */
+.about-section {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.about-content {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.about-subtitle {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.value-card {
+    background-color: var(--bg-cream);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.value-card h5 {
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.stats-section {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+}
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.stat-label {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+    color: white;
+}
+
+/* ============================================
+   Contact Section
+   ============================================ */
+.contact-section {
+    padding: 80px 0;
+    background-color: var(--bg-cream);
+}
+
+.contact-info {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.contact-subtitle {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    margin-right: 15px;
+    min-width: 30px;
+}
+
+/* ============================================
+   Auth Section (Login/Register)
+   ============================================ */
+.auth-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    background-color: var(--bg-cream);
+}
+
+.auth-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header i {
+    font-size: 3rem;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.auth-header h2 {
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.auth-header p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-footer p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.auth-footer a {
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.forgot-password {
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   Download Section
+   ============================================ */
+.download-section {
+    background-color: var(--bg-cream);
+    padding: 80px 0;
+}
+
+.download-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.download-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.download-icon {
+    font-size: 4rem;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.system-requirements {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.system-requirements h5 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+.system-requirements ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.system-requirements li {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #0a3333 100%);
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    color: var(--primary-blue);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+}
+
+/* ============================================
+   Form Elements
+   ============================================ */
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(27, 127, 168, 0.25);
+}
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.hidden {
+    display: none !important;
+}
+
+.user-welcome {
+    color: white;
+    font-weight: 500;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .auth-card {
+        padding: 30px 20px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .navbar-brand img {
+        height: 35px;
+        width: 35px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .btn-download {
+        font-size: 1rem;
+        padding: 12px 30px;
+    }
+
+    .feature-title {
+        font-size: 1.2rem;
+    }
+}
+/* ============================================
+   Tarjetas de Contacto - Solo las 4 tarjetas
+   ============================================ */
+
+/* Espaciado entre las 4 tarjetas */
+.contact-section .col-md-3 {
+    padding-left: 25px;
+    padding-right: 25px;
+    margin-bottom: 40px;
+}
+
+/* Estilo de cada tarjeta */
+.contact-section .card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    background: white;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Efecto hover en tarjetas */
+.contact-section .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+/* Imágenes de perfil circulares */
+.contact-section .card-img-top {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid var(--bg-cream);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-top: 25px;
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover en imágenes */
+.contact-section .card:hover .card-img-top {
+    transform: scale(1.05);
+    border-color: var(--primary-blue);
+}
+
+/* Contenido de la tarjeta */
+.contact-section .card-body {
+    padding: 25px 20px 30px;
+}
+
+/* Nombre de la persona */
+.contact-section .card-title {
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+/* Cargo/puesto */
+.contact-section .card-text {
+    color: var(--primary-blue);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+/* Email */
+.contact-section .card-body p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* Responsive - 2 columnas en tablets */
+@media (max-width: 991px) {
+    .contact-section .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Responsive - 1 columna en móviles */
+@media (max-width: 576px) {
+    .contact-section .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .contact-section .card-img-top {
+        width: 120px;
+        height: 120px;
+    }
+}
+/* ============================================
+   DARK MODE + LOADING SCREEN
+   ============================================ */
+
+/* Variables para Dark Mode */
+:root {
+    --primary-dark: #0D4A4A;
+    --primary-blue: #1B7FA8;
+    --bg-cream: #F5F2E8;
+    --text-dark: #1a1a1a;
+    --bg-light: #ffffff;
+    --text-light: #333333;
+    --border-light: #e0e0e0;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    
+    /* Transiciones suaves */
+    --transition-theme: all 0.3s ease;
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --bg-cream: #1a1a1a;
+    --text-dark: #e0e0e0;
+    --bg-light: #2d2d2d;
+    --text-light: #e0e0e0;
+    --border-light: #404040;
+    --shadow-light: rgba(255, 255, 255, 0.05);
+}
+
+/* Aplicar transiciones a todo */
+body {
+    transition: var(--transition-theme);
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+}
+
+/* ============================================
+   LOADING SCREEN PERSONALIZADO
+   ============================================ */
+
+#loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#loadingScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Logo animado del loading */
+.loading-logo {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 30px;
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+/* Spinner de carga */
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Texto del loading */
+.loading-text {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Subtexto del loading */
+.loading-subtext {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Barra de progreso */
+.loading-progress {
+    width: 300px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.loading-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, white, rgba(255, 255, 255, 0.7));
+    border-radius: 10px;
+    width: 0%;
+    animation: loadProgress 2s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* ============================================
+   TOGGLE DARK MODE (Botón Switch)
+   ============================================ */
+
+.theme-toggle-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9998;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .theme-toggle {
+    background: var(--bg-light);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Switch del toggle */
+.theme-switch {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    background: #ccc;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+body.dark-mode .theme-switch {
+    background: var(--primary-blue);
+}
+
+.theme-switch::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    top: 3px;
+    left: 3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .theme-switch::before {
+    transform: translateX(24px);
+}
+
+/* Iconos del toggle */
+.theme-icon {
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.theme-icon.sun {
+    color: #FDB813;
+}
+
+.theme-icon.moon {
+    color: #6B7280;
+}
+
+body.dark-mode .theme-icon.sun {
+    color: #6B7280;
+}
+
+body.dark-mode .theme-icon.moon {
+    color: #F59E0B;
+}
+
+/* ============================================
+   DARK MODE - Estilos Específicos
+   ============================================ */
+
+/* Navbar en dark mode */
+body.dark-mode .navbar {
+    background: linear-gradient(135deg, #0a2525 0%, #0d3d4a 100%);
+}
+
+/* Cards en dark mode */
+body.dark-mode .feature-card,
+body.dark-mode .value-card,
+body.dark-mode .download-card,
+body.dark-mode .contact-info,
+body.dark-mode .auth-card,
+body.dark-mode .contact-section .card {
+    background: var(--bg-light);
+    color: var(--text-light);
+    box-shadow: 0 5px 20px var(--shadow-light);
+}
+
+/* Secciones en dark mode */
+body.dark-mode .features-section,
+body.dark-mode .about-section {
+    background-color: #242424;
+}
+
+body.dark-mode .contact-section,
+body.dark-mode .download-section,
+body.dark-mode .auth-section {
+    background-color: var(--bg-cream);
+}
+
+/* Títulos en dark mode */
+body.dark-mode .section-title,
+body.dark-mode .feature-title,
+body.dark-mode .about-subtitle,
+body.dark-mode .contact-subtitle,
+body.dark-mode .card-title,
+body.dark-mode .auth-header h2 {
+    color: var(--text-dark);
+}
+
+/* Textos secundarios */
+body.dark-mode .feature-description,
+body.dark-mode .about-content,
+body.dark-mode .card-text,
+body.dark-mode .auth-header p,
+body.dark-mode .contact-item,
+body.dark-mode .card-body p {
+    color: #b0b0b0;
+}
+
+/* Footer en dark mode */
+body.dark-mode footer {
+    background: linear-gradient(135deg, #0a1a1a 0%, #0d2626 100%);
+}
+
+/* Form controls en dark mode */
+body.dark-mode .form-control {
+    background-color: #3a3a3a;
+    border-color: #505050;
+    color: var(--text-light);
+}
+
+body.dark-mode .form-control:focus {
+    background-color: #404040;
+    border-color: var(--primary-blue);
+    color: var(--text-light);
+}
+
+body.dark-mode .form-label {
+    color: var(--text-light);
+}
+
+/* Notificaciones en dark mode */
+body.dark-mode .notification {
+    background: var(--bg-light);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .notification-title {
+    color: var(--text-dark);
+}
+
+body.dark-mode .notification-message {
+    color: #b0b0b0;
+}
+
+/* Stats section en dark mode */
+body.dark-mode .stats-section {
+    background: linear-gradient(135deg, #0a2525, #0d3d4a);
+}
+
+/* System requirements en dark mode */
+body.dark-mode .system-requirements {
+    background-color: var(--bg-light);
+    border-left-color: var(--primary-blue);
+}
+
+body.dark-mode .system-requirements h5 {
+    color: var(--text-dark);
+}
+
+body.dark-mode .system-requirements li {
+    color: #b0b0b0;
+}
+
+/* ============================================
+   RESPONSIVE DARK MODE TOGGLE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .theme-toggle-container {
+        top: 15px;
+        right: 15px;
+    }
+    
+    .theme-toggle {
+        padding: 6px 12px;
+        gap: 8px;
+    }
+    
+    .theme-switch {
+        width: 45px;
+        height: 24px;
+    }
+    
+    .theme-switch::before {
+        width: 18px;
+        height: 18px;
+    }
+    
+    body.dark-mode .theme-switch::before {
+        transform: translateX(21px);
+    }
+    
+    .theme-icon {
+        font-size: 1rem;
+    }
+    
+    .loading-logo {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .loading-text {
+        font-size: 1rem;
+    }
+    
+    .loading-progress {
+        width: 250px;
+    }
+}
+
+@media (max-width: 576px) {
+    .loading-progress {
+        width: 200px;
+    }
+}
+
+/* ============================================
+   User Dropdown Profile
+   ============================================ */
+.user-dropdown {
+    position: relative;
+}
+
+.user-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 6px 20px 6px 6px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.user-profile-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff, #e0e0e0);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.user-name-display {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.dropdown-menu {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+    min-width: 220px;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-cream);
+    color: var(--primary-dark);
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Dark mode adjustments */
+body.dark-mode .user-profile-btn {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .dropdown-menu {
+    background: var(--bg-light);
+}
+
+body.dark-mode .dropdown-item {
+    color: var(--text-light);
+}
+
+body.dark-mode .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Profile Page Styles
+   ============================================ */
+.profile-section {
+    padding: 60px 0;
+    background-color: var(--bg-cream);
+    min-height: 80vh;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--bg-cream);
+}
+
+.profile-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 3rem;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.profile-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.profile-email {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.profile-info-group {
+    margin-bottom: 25px;
+}
+
+.profile-info-label {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-info-value {
+    padding: 12px 15px;
+    background-color: var(--bg-cream);
+    border-radius: 8px;
+    color: #333;
+    font-size: 1rem;
+}
+
+.section-title-profile {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary-blue);
+}
+
+.btn-profile-action {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-edit-profile {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    color: white;
+    border: none;
+}
+
+.btn-edit-profile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.btn-change-password {
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.btn-change-password:hover {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn-delete-account {
+    background: transparent;
+    border: 2px solid #dc3545;
+    color: #dc3545;
+}
+
+.btn-delete-account:hover {
+    background: #dc3545;
+    color: white;
+}
+
+.stats-mini {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    height: 100%;
+}
+
+.stats-mini h4 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.stats-mini p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Dark mode profile */
+body.dark-mode .profile-card {
+    background: var(--bg-light);
+}
+
+body.dark-mode .profile-name {
+    color: var(--text-dark);
+}
+
+body.dark-mode .profile-info-value {
+    background-color: #3a3a3a;
+    color: var(--text-light);
+}

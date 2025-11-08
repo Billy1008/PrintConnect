@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - PrintConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/services/ThemeManager.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo-svg.svg" alt="PrintConnect Logo">
+                PrintConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="acerca.html">Acerca de nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contáctanos</a>
+                    </li>
+                    <li class="nav-item" id="downloadNavItem" style="display:none;">
+                        <a class="nav-link" href="descargas.html">Descargas</a>
+                    </li>
+                    
+                    <li class="nav-item" id="authButtons">
+                        <a href="login.html" class="btn btn-login">Iniciar Sesión</a>
+                        <a href="registro.html" class="btn btn-register">Registrarse</a>
+                    </li>
+                    
+                    <li class="nav-item dropdown user-dropdown hidden" id="userSection">
+                        <button class="user-profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar" id="userAvatar">??</div>
+                            <span class="user-name-display" id="userNameDisplay">Usuario</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="perfil.html">
+                                    <i class="fas fa-user"></i> Mi Perfil
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="descargas.html">
+                                    <i class="fas fa-download"></i> Mis Descargas
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <button class="dropdown-item" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                                </button>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <!-- Header del Perfil -->
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar-large" id="profileAvatarLarge">??</div>
+                            <h2 class="profile-name" id="profileName">Cargando...</h2>
+                            <p class="profile-email" id="profileEmail">-</p>
+                        </div>
+
+                        <!-- Información del Usuario -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="profile-info-group">
+                                    <div class="profile-info-label">Nombre Completo</div>
+                                    <div class="profile-info-value" id="profileNameDisplay">-</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="profile-info-group">
+                                    <div class="profile-info-label">Correo Electrónico</div>
+                                    <div class="profile-info-value" id="profileEmailDisplay">-</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="profile-info-group">
+                                    <div class="profile-info-label">Miembro desde</div>
+                                    <div class="profile-info-value" id="profileCreatedAt">-</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="profile-info-group">
+                                    <div class="profile-info-label">Último acceso</div>
+                                    <div class="profile-info-value" id="profileLastLogin">-</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estadísticas -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="stats-mini">
+                                    <h4 id="daysSinceCreation">0</h4>
+                                    <p>Días registrado</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="stats-mini">
+                                    <h4 id="totalSessions">-</h4>
+                                    <p>Sesiones activas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <h4 class="section-title-profile">Acciones de Cuenta</h4>
+                        
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <button class="btn btn-profile-action btn-edit-profile" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Editar Nombre
+                            </button>
+                            
+                            <button class="btn btn-profile-action btn-change-password" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                <i class="fas fa-key"></i> Cambiar Contraseña
+                            </button>
+                            
+                            <button class="btn btn-profile-action btn-delete-account" id="deleteAccountBtn">
+                                <i class="fas fa-trash-alt"></i> Eliminar Cuenta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Editar Nombre -->
+    <div class="modal fade" id="editNameModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Editar Nombre</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="editNameForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nuevo Nombre</label>
+                            <input type="text" class="form-control" id="newName" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary-custom">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cambiar Contraseña -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-key me-2"></i>Cambiar Contraseña</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="changePasswordForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña Actual</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nueva Contraseña</label>
+                            <input type="password" class="form-control" id="newPassword" required minlength="6">
+                            <small class="text-muted">Mínimo 6 caracteres</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirmar Nueva Contraseña</label>
+                            <input type="password" class="form-control" id="confirmNewPassword" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary-custom">Cambiar Contraseña</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">PrintConnect</h5>
+                    <p>La solución definitiva para gestión de impresión inteligente.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Enlaces</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="acerca.html">Acerca</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Soporte</h5>
+                    <ul class="footer-links">
+                        <li><a href="contacto.html">Contáctanos</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 PrintConnect. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="js/models/User.js"></script>
+    <script src="js/models/UserRepository.js"></script>
+    <script src="js/services/AuthService.js"></script>
+    <script src="js/services/UIService.js"></script>
+    <script src="js/services/StorageUtils.js"></script>
+    <script src="js/services/ProfileService.js"></script>
+     <script src="js/services/main.js"></script>
+
+    <!-- Script para cargar datos del perfil -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar autenticación
+            if (!window.app.authService.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Cargar datos del perfil
+            const profileData = window.app.profileService.getProfileData();
+            
+            if (profileData) {
+                // Avatar
+                document.getElementById('profileAvatarLarge').textContent = profileData.initials;
+                document.getElementById('profileName').textContent = profileData.name;
+                document.getElementById('profileEmail').textContent = profileData.email;
+                
+                // Información
+                document.getElementById('profileNameDisplay').textContent = profileData.name;
+                document.getElementById('profileEmailDisplay').textContent = profileData.email;
+                
+                // Fechas
+                const createdDate = new Date(profileData.createdAt).toLocaleDateString('es-ES', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                document.getElementById('profileCreatedAt').textContent = createdDate;
+                
+                if (profileData.lastLogin) {
+                    const lastLoginDate = profileData.lastLogin.toLocaleString('es-ES');
+                    document.getElementById('profileLastLogin').textContent = lastLoginDate;
+                } else {
+                    document.getElementById('profileLastLogin').textContent = 'Primera sesión';
+                }
+                
+                // Estadísticas
+                document.getElementById('daysSinceCreation').textContent = profileData.daysSinceCreation;
+                document.getElementById('totalSessions').textContent = '1';
+                
+                // Pre-llenar formulario de edición
+                document.getElementById('newName').value = profileData.name;
+            }
+        });
+    </script>
+</body>
+</html>
